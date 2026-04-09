@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-[#3b1f1f] text-[#f5f2eb] font-sans overflow-x-hidden;
+  }
+
+  /* Only hide default cursor on large screens where custom cursor is active */
+  @media (min-width: 1024px) {
+    body, a, button, .hover-trigger, input, select, textarea {
+      cursor: none !important;
+    }
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-8 py-3 bg-[#c9a45c] text-[#3b1f1f] font-semibold rounded-none transition-all duration-300 hover:bg-[#b89552] hover:shadow-[0_0_20px_rgba(201,164,92,0.4)];
+  }
+
+  .btn-secondary {
+    @apply px-8 py-3 border border-[#c9a45c] text-[#c9a45c] font-semibold rounded-none transition-all duration-300 hover:bg-[#c9a45c] hover:text-[#3b1f1f];
+  }
+
+  .luxury-card {
+    @apply bg-[#4a2b2b] border border-[#c9a45c]/20 p-6 rounded-none transition-all duration-500 hover:border-[#c9a45c]/50 hover:shadow-[0_10px_40px_rgba(0,0,0,0.4)];
+  }
+
+  .text-gold {
+    @apply text-[#c9a45c];
+  }
+
+  .bg-gold {
+    @apply bg-[#c9a45c];
+  }
+
+  .border-gold {
+    @apply border-[#c9a45c];
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #3b1f1f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c9a45c;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b89552;
+}
+
+/* Texture Pattern */
+.bg-texture {
+  background-image: radial-gradient(circle at 2px 2px, rgba(201, 164, 92, 0.05) 1px, transparent 0);
+  background-size: 40px 40px;
+}
+
+.luxury-gradient {
+  background: linear-gradient(135deg, #3b1f1f 0%, #4a2b2b 100%);
+}
+
+.gold-gradient {
+  background: linear-gradient(135deg, #c9a45c 0%, #e8cc8b 50%, #c9a45c 100%);
+}
+
+.glass-nav {
+  background: rgba(59, 31, 31, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
